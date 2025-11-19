@@ -1,5 +1,3 @@
-# Installation
-
 To install WebSearch AI, run the following commands:
 1. Open a terminal where you want to install the project
 2. `git clone https://github.com/Drinkingpants74/WebSearchAI`
