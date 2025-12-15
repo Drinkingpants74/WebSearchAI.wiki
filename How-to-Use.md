@@ -33,12 +33,12 @@ You _**DO NOT**_ need super large models to run this project. For testing, I use
 
 ### Recommended Models
 **Gemma 3**
-* (4B)[https://huggingface.co/mradermacher/gemma-3-4b-it-i1-GGUF]
-* (12B) [https://huggingface.co/unsloth/gemma-3-12b-it-GGUF]
+* [4B](https://huggingface.co/mradermacher/gemma-3-4b-it-i1-GGUF)
+* [12B](https://huggingface.co/unsloth/gemma-3-12b-it-GGUF)
 
 **Llama 3**
-* (3B)[https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF)
-* (8B)[https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF]
+* [3B](https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF)
+* [8B](https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF)
 
 ## Loading the Model
 Once you have a model downloaded, place it inside the `Models` folder inside the project directory. From there, launch the application and using the Dropdown Menu on the top of the page, select the model you want to load.
@@ -52,8 +52,8 @@ The application starts with Web Search disabled. To enable the feature, toggle t
 
 | Toggle  | Icon |
 | ------- | --- |
-| Off     | <img width="95" height="46" alt="search_off" src="https://github.com/user-attachments/assets/40651e98-d940-4785-bc13-26195d830f18" /> |
-| On      | <img width="95" height="46" alt="search_on" src="https://github.com/user-attachments/assets/be55ec57-271c-414e-8cf2-3ed0aa75f167" /> |
+| Off     | <img width=48 src="https://github.com/Drinkingpants74/WebSearchAI/blob/main/Icons/Search_OFF.svg" /> |
+| On      | <img width=48 src="https://github.com/Drinkingpants74/WebSearchAI/blob/main/Icons/Search_ON.svg" /> |
 
 ### How Web Searching works
 The AI model you've chosen will create a search prompt based on what you've said. Web pages are scraped and chunked, then passed back into the AI to determine if the new information is enough to answer your prompt. If it does not, it will search again. If it does have enough information, it will then generate a response using it.
