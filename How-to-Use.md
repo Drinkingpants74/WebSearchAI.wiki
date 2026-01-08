@@ -13,20 +13,22 @@ There are 3 ways to determine this:
 3. GPU & CPU - The total of both your VRAM and System RAM. Ex: 7800 XT + RAM = 48GB Total
 
 Once you know how much space you have, take a look at the size of the Model file. Using the 48GB total I calculated above:
-* Will Fit: [Llama 3.1 8B](https://huggingface.co/mradermacher/Meta-Llama-3.1-8B-i1-GGUF) (Any Quantization)
-* Some Fit: [Llama 3.3 70B](https://huggingface.co/mradermacher/Llama-3.3-70B-Instruct-i1-GGUF) (Q1->Q4_K_M)
-* Won't Fit: [Grok 2](https://huggingface.co/mradermacher/grok-2-i1-GGUF)
+| Model    | Does it Fit?  | GPU/CPU   | 
+| -------- | ------------- | --------- |
+| [Llama 3.1 8B](https://huggingface.co/mradermacher/Meta-Llama-3.1-8B-i1-GGUF) | Yes           | GPU       |
+| [Llama 3.3 70B](https://huggingface.co/mradermacher/Llama-3.3-70B-Instruct-i1-GGUF) | Split      | GPU & CPU |
+| [Grok 2](https://huggingface.co/mradermacher/grok-2-i1-GGUF) | No            | N/A       |
 
-#### It is *NOT* recommended to use GPU & GPU. Prefer models that fit exclusively inside your GPU.
+#### It is *NOT* recommended to use GPU & CPU. Prefer models that fit exclusively inside your GPU.
 
 ### Which Quantization should I use?
-It is recommended to NEVER use below a Q4 quantization. If the model won't fit at Q4 on your system, look for a smaller model. Below is a basic chart explaining the differences between quants:
+I personally would not use anything smaller than a Q4. If the model won't fit at Q4 on your system, I recommend you look for a smaller model. Below is a basic chart explaining the differences between quants:
 
 | Quantization  | Quality  | Notes |
 | ------------- | -------- | ----- |
 | Q8_0          | 99-100%  | Overkill for most tasks |
 | Q6_K          | 95-99%   | Prefer this if possible |
-| Q4_K          | 90-95%   | Use if Q6_K doesn't fit |
+| Q4_K_M        | 90-95%   | Use if Q6_K doesn't fit |
 
 ### My Setup
 You _**DO NOT**_ need super large models to run this project. For testing, I use a Gemma 3 4B Q6_K on a MacBook and it performs _VERY WELL_.
@@ -40,12 +42,12 @@ You _**DO NOT**_ need super large models to run this project. For testing, I use
 * [3B](https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF)
 * [8B](https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF)
 
+**Qwen3**
+* [4B](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF)
+* [8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF)
+
 ## Loading the Model
-Once you have a model downloaded, place it inside the `Models` folder inside the project directory. From there, launch the application and using the Dropdown Menu on the top of the page, select the model you want to load.
-
-<img width="408" height="323" alt="Screenshot 2025-11-19 at 2 12 56 PM" src="https://github.com/user-attachments/assets/a88f4a30-0bb3-4482-9043-7464e854f85a" />
-
-If the model has loaded successfully, the `Search Installed Models...` text will be replaced by the name of the Model you chose.
+Once you have a model downloaded, place it inside the `Models` folder inside the project directory. From there, launch the application and using the "Load Model" button, select the model you want to load.
 
 ## Switching between Chat and Web Search
 The application starts with Web Search disabled. To enable the feature, toggle the Magnifying Glass Icon next to the Submit Button.
@@ -56,7 +58,7 @@ The application starts with Web Search disabled. To enable the feature, toggle t
 | On      | <img width=48 src="https://github.com/Drinkingpants74/WebSearchAI/blob/main/Icons/Search_ON.svg" /> |
 
 ### How Web Searching works
-The AI model you've chosen will create a search prompt based on what you've said. Web pages are scraped and chunked, then passed back into the AI to determine if the new information is enough to answer your prompt. If it does not, it will search again. If it does have enough information, it will then generate a response using it.
+An Embedding model will take your prompt and create a search prompt based off of it. Web pages are scraped and chunked, then passed back into the Embedding model to determine if the new information is enough to answer your prompt. If it does not, it will search again. If it does have enough information, it will then generate a response using the LLM model.
 
 ### Speed of Searching
 This is entirely dependent on your hardware. On my hardware, the time between me sending my initial prompt to first token is faster than Claude and Grok.
